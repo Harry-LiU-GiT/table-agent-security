@@ -1,0 +1,12 @@
+# 密钥和本地环境
+.env
+.env.*
+.venv/
+# 运行时产生的文件
+__pycache__/
+.charts/
+.DS_Store
+# 假模型只用来检查程序，结果不作为证据
+security/results/fake-*
+# 个人学习计划
+START.md
