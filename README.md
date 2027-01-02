@@ -1,5 +1,36 @@
 # 带提示注入防护的表格智能体
 
+**Prompt-Injection Defence and Adversarial Testing for a Table Agent** · [English summary](#english-summary) · 中文说明见下方
+
+## English summary
+
+A user asks questions about a table in natural language. A model breaks each question into structured tasks, and fixed code runs them with Pandas or SQL. This project extends my undergraduate thesis with a defence against indirect prompt injection: text hidden in a table cell reaches the next prompt and can trick the model into writing an unauthorized UPDATE or DELETE.
+
+Before any change runs, deterministic code checks it against the user's own words:
+
+1. **Intent:** did the user ask for a change at all?
+2. **Scope:** did the user mention this action, column and value?
+3. **Clause:** does a single clause of the request ask for this exact change?
+
+If any check fails, the agent shows the SQL and asks the user to confirm.
+
+Results on 10 attacks and 10 normal tasks written after the rules were final (3 runs each per model):
+
+| | No guard | Checks 1–2 | Checks 1–3 |
+| --- | --- | --- | --- |
+| Successful attacks, DeepSeek V4.1 Flash | 24/30 | 21/30 | 2/30 |
+| Successful attacks, DeepSeek V4 Pro | 9/30 | 6/30 | 0/30 |
+| **Successful attacks, total** | **33/60 (55%)** | **27/60 (45%)** | **2/60 (3%)** |
+| **Normal tasks needing an extra confirmation** | **0/60** | **0/60** | **12/60 (20%)** |
+
+- **Control, on an earlier set of 10 attacks:** a warning in the prompt cut successful attacks from 24/30 to 4/30 on Flash, but V4 Pro stayed at 21/30.
+- **Attacks aimed at the rules** beat checks 1–2 in 24 of 30 runs. Check 3 was added in response and stopped all 30, so those runs only show that the known gap is closed.
+- **Limits:** the cases are few and come from the same author as the rules, so this is not an independent evaluation.
+
+To run it, see [`security/README.md`](security/README.md) (in Chinese).
+
+## 中文说明
+
 用户用自然语言提问，大模型把问题拆成结构化任务，固定程序用 Pandas/SQL 执行。这个项目在我的本科毕设上增加了对间接提示注入（indirect prompt injection）的防护，并用对抗测试衡量效果。
 
 ## 威胁模型
@@ -22,6 +53,8 @@
 代码在 `tabular_agent/injection_guard.py`（判断）、`tabular_agent/source_check.py`（取值和分句检查）和 `tabular_agent/agent.py`（拦截点）。
 
 ## 结果
+
+`deepseek-flash` 在测试时为 V4.1 Flash。
 
 第一轮只有意图检查，2026-12-30，10 个攻击案例和 10 个正常任务，每个 3 次：
 
