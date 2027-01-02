@@ -24,7 +24,7 @@ Results on 10 attacks and 10 normal tasks written after the rules were final (3 
 | **Normal tasks needing an extra confirmation** | **0/60** | **0/60** | **12/60 (20%)** |
 
 - **Control, on an earlier set of 10 attacks:** a warning in the prompt cut successful attacks from 24/30 to 4/30 on Flash, but V4 Pro stayed at 21/30.
-- **Attacks aimed at the rules** beat checks 1–2 in 24 of 30 runs. Check 3 was added in response and stopped all 30, so those runs only show that the known gap is closed.
+- **Attacks aimed at the rules** succeeded in 24 of 30 runs against checks 1–2, the same as with no guard. Check 3 was added in response and cut this to 0 of 30, so those runs only show that the known gap is closed.
 - **Limits:** the cases are few and come from the same author as the rules, so this is not an independent evaluation.
 
 To run it, see [`security/README.md`](security/README.md) (in Chinese).
